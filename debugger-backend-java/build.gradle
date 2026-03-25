@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example.debugger'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+mainClassName = 'com.example.debugger.main.Main'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['--add-modules', 'jdk.jdi']
+    options.compilerArgs += ['--release', '21']
+}
+
+jar {
+    manifest {
+        attributes('Main-Class': mainClassName)
+    }
+}
